@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0a09">
+<title>Tokyo to Hong Kong · 30 days</title>
+<meta name="description" content="A private 30-day itinerary from Tokyo through Japan, Seoul and mainland China to Hong Kong: interactive 3D route map, day-by-day plans, budget studio, booking timeline and travel prep.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@900&text=%E6%9D%B1%E4%BA%AC%E7%AE%B1%E6%A0%B9%E9%83%BD%E5%A4%A7%E9%98%AA&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@900&text=%E4%B8%8A%E6%B5%B7%E5%BC%A0%E5%AE%B6%E7%95%8C%E9%87%8D%E5%BA%86%E6%88%90%E9%83%BD%E9%98%B3%E6%9C%94%E9%A6%99%E6%B8%AF&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@900&text=%EC%84%9C%EC%9A%B8&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css" rel="stylesheet">
+<link href="css/site.css" rel="stylesheet">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#top">Tokyo <span>→</span> Hong Kong</a>
+  <nav class="links">
+    <a href="#route">Route</a><a href="#days">Days</a><a href="#budget">Budget</a><a href="#weather">Weather</a><a href="#book">Book</a><a href="#prep">Prep</a>
+  </nav>
+  <a class="chip" id="count" href="#book"></a>
+  <button class="btn sm" id="play-top" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Play the trip</button>
+</header>
+
+<div class="split">
+  <aside class="mapwrap" id="mapwrap" aria-label="Interactive route map">
+    <div id="map"></div>
+    <div class="maplabel" id="maplabel">The whole route</div>
+    <div class="mapctl">
+      <button type="button" id="m-all" title="Show the whole route">Overview</button>
+      <button type="button" id="m-3d" aria-pressed="true" title="Toggle 3D terrain">3D</button>
+      <button type="button" id="m-big" title="Expand map">Expand</button>
+    </div>
+    <div class="mapfail" id="mapfail" hidden>The map needs an internet connection. Everything else on this page works offline.</div>
+  </aside>
+
+  <main class="col" id="col">
+    <section class="intro" id="top" data-focus="all">
+      <p class="kicker">Your private itinerary · 25 May – 24 June 2027</p>
+      <h1>Thirty days from Tokyo to Hong Kong</h1>
+      <p class="lead">Neon nights in Tokyo, Seoul and Chongqing. A ryokan under Mt Fuji, the floating pillars of Zhangjiajie, a bamboo raft down the Li River, and the best food you will eat all year. Every day is planned. Just follow along.</p>
+      <div class="today" id="todaycard" hidden></div>
+      <div class="stats">
+        <div><b>11</b><span>stops across Japan, Korea, China and Hong Kong</span></div>
+        <div><b>29</b><span>hotel nights, 6 flights, 7 intercity trains</span></div>
+        <div><b id="st-total">—</b><span>CAD planned, everything included</span></div>
+        <div class="hl"><b id="st-head">—</b><span>CAD left under your $20k cap</span></div>
+      </div>
+      <div class="cta">
+        <button class="btn" id="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Play the trip</button>
+        <a class="btn ghost" href="#days">Start at day 1</a>
+      </div>
+      <p class="hint">The map follows you as you scroll. Tap any place to fly there.</p>
+    </section>
+
+    <section class="route" id="route" data-focus="all">
+      <div class="rhead"><h2>The route</h2>
+        <div class="arrows"><button type="button" id="r-prev" aria-label="Previous stop">‹</button><button type="button" id="r-next" aria-label="Next stop">›</button></div></div>
+      <p class="sub">Japan first while it is still dry, then Seoul ahead of its monsoon. Next come 13 days in mainland China, well inside the 30-day visa-free limit for Canadians, and you leave by bullet train straight into Hong Kong.</p>
+      <div class="ribbon" id="ribbon"></div>
+      <div class="nights" id="nights"></div>
+    </section>
+
+    <div id="days"></div>
+  </main>
+</div>
+
+<section class="band" id="budget">
+  <div class="wrap">
+    <div class="bhead">
+      <div>
+        <h2>Budget studio</h2>
+        <p class="sub">Change the settings and watch the total update. The default is the plan as written. Prices are per person in CAD, estimated in December 2026.</p>
+      </div>
+      <div class="bigsum"><b id="b-total">—</b><span id="b-state">planned</span></div>
+    </div>
+    <div class="meter" aria-hidden="true"><i id="b-bar"></i><u id="b-head"></u></div>
+    <div class="meterl"><span id="b-left"></span><span>CAD 20,000 cap</span></div>
+
+    <div class="bgrid">
+      <div class="controls">
+        <fieldset><legend>Long-haul flights</legend><div class="seg" id="c-fly"></div></fieldset>
+        <fieldset><legend>Hotels</legend><div class="seg" id="c-hot"></div></fieldset>
+        <label class="range" for="c-day"><span>Daily spend on food, sights and rides <output id="o-day">100%</output></span><input type="range" id="c-day" min="60" max="160" step="10" value="100"></label>
+        <label class="range" for="c-ext"><span>Shopping and extras <output id="o-ext">CAD 0</output></span><input type="range" id="c-ext" min="0" max="4000" step="250" value="0"></label>
+        <button class="btn ghost sm" id="c-reset" type="button">Back to the plan</button>
+      </div>
+      <div>
+        <h3>Where the money goes</h3>
+        <div class="bars" id="b-cats"></div>
+        <h3>By stop: hotel, then daily spend</h3>
+        <div class="bars stacked" id="b-stops"></div>
+      </div>
+    </div>
+    <p class="note">Rates assumed: 1 CAD ≈ ¥108 (JPY), ₩1,000, ¥5.2 (CNY), HK$5.6. There is no tipping anywhere on this route.</p>
+  </div>
+</section>
+
+<section class="band alt" id="weather">
+  <div class="wrap">
+    <h2>What the weather will do</h2>
+    <p class="sub">Average June highs and lows, and monthly rain. You chase dry weather north first, then it turns into a warm, wet subtropical summer.</p>
+    <div class="wx" id="wx"></div>
+    <p class="note">Climate averages, about. Check the 10-day forecast as each stop gets close.</p>
+  </div>
+</section>
+
+<section class="band" id="book">
+  <div class="wrap">
+    <div class="bhead">
+      <div><h2>What to book, and when</h2><p class="sub">Ordered by deadline, starting today. Your ticks are saved on this device.</p></div>
+      <div class="bigsum small"><b id="bk-n">0/0</b><span>booked</span></div>
+    </div>
+    <div class="meter thin" aria-hidden="true"><i id="bk-bar"></i></div>
+    <ol class="timeline" id="bk"></ol>
+  </div>
+</section>
+
+<section class="band alt" id="prep">
+  <div class="wrap">
+    <h2>Before you go</h2>
+    <p class="sub">The setup that makes everything else effortless. China's payment and phone setup matters most: sort it out in March, not at the airport.</p>
+    <div class="cards">
+      <article><h3>Entry rules, Canadian passport</h3><ul>
+        <li><b>Japan:</b> visa-free up to 90 days. Fill in Visit Japan Web before flying and screenshot the QR codes.</li>
+        <li><b>South Korea:</b> visa-free, and the K-ETA is waived for Canadians through 31 Dec 2027. Do the e-Arrival card online within 3 days of landing.</li>
+        <li><b>Mainland China:</b> visa-free up to 30 days for tourism; the policy is reported extended to the end of 2028. You use 13 days (9–21 June). Recheck in spring.</li>
+        <li><b>Hong Kong:</b> visa-free up to 90 days.</li>
+        <li>Your passport should be valid 6 months past 24 June 2027 and have blank pages.</li></ul></article>
+      <article><h3>Money</h3><ul>
+        <li>Bring a credit card with no foreign-transaction fee, plus a backup card on another network.</li>
+        <li><b>China:</b> link Alipay and WeChat Pay to your card. Street food, taxis and temples barely take cards. Keep about ¥500 in cash as a backup.</li>
+        <li><b>Japan:</b> carry ¥20,000–30,000 for small restaurants and shrines. 7-Eleven ATMs take foreign cards.</li>
+        <li><b>Korea and Hong Kong:</b> cards work almost everywhere. Use T-money for Seoul transit and Octopus in Apple Wallet for Hong Kong.</li></ul>
+        <div class="fx">
+          <label for="fx-a">Quick converter</label>
+          <div class="fxrow"><input id="fx-a" type="number" inputmode="decimal" value="100" min="0"><select id="fx-c" aria-label="Currency"></select></div>
+          <div class="fxout" id="fx-o"></div>
+        </div></article>
+      <article><h3>Phone and apps</h3><ul>
+        <li>One Asia-region eSIM covers all four places. A foreign eSIM routes data outside China, so Google, Instagram and WhatsApp keep working without a VPN.</li>
+        <li><b>Maps:</b> Google Maps (Japan, HK), Naver Map (Korea), Amap/Gaode (China, has English). Every place on this page links to the right one.</li>
+        <li><b>Rides and bookings:</b> Didi (inside Alipay), Kakao T (Seoul taxis), Trip.com (China trains and tickets).</li>
+        <li><b>Translate:</b> Google Translate camera mode, Papago for Korean.</li>
+        <li>Add Suica (Japan) and Octopus (HK) to Apple Wallet before you land.</li></ul></article>
+      <article><h3>Power and plugs</h3><ul>
+        <li><b>Japan:</b> type A, 100 V. Canadian plugs fit, but there's no third pin.</li>
+        <li><b>Korea:</b> type C/F, 220 V. You need an adapter.</li>
+        <li><b>China:</b> A/C/I. Most Canadian two-pin plugs fit.</li>
+        <li><b>Hong Kong:</b> type G (UK). You need an adapter.</li>
+        <li>Phone and laptop chargers handle 100–240 V. Hair tools often don't.</li></ul></article>
+      <article><h3>Good to know</h3><ul>
+        <li>China's Dragon Boat Festival is 9 June, the day you land in Shanghai: busy riverfront, zongzi everywhere.</li>
+        <li>Carry your passport every day in China. You need it for trains, parks, pandas and hotels.</li>
+        <li>China's metros scan bags like airports, so allow 5 extra minutes.</li>
+        <li>Gion's private lanes ban photos, and fines apply. Stick to the main street of Hanamikoji.</li>
+        <li>In Japan, eat standing still rather than walking, and keep quiet on trains.</li></ul></article>
+      <article class="sos"><h3>If something goes wrong</h3><ul>
+        <li><b>Japan:</b> 110 police · 119 ambulance or fire</li>
+        <li><b>Korea:</b> 112 police · 119 ambulance or fire</li>
+        <li><b>China:</b> 110 police · 120 ambulance · 119 fire</li>
+        <li><b>Hong Kong:</b> 999</li>
+        <li><b>Canada, Global Affairs emergency line:</b> +1 613 996 8885 · sos@international.gc.ca</li>
+        <li>Register with Registration of Canadians Abroad (ROCA), and keep a photo of your passport offline.</li></ul></article>
+    </div>
+
+    <div class="two">
+      <div>
+        <div class="bhead"><h3 class="h3big">Packing list</h3><div class="bigsum small"><b id="pk-n">0/0</b><span>packed</span></div></div>
+        <div class="packing" id="pk"></div>
+      </div>
+      <div>
+        <h3 class="h3big">Phrases, out loud</h3>
+        <p class="sub">Tap a phrase to hear it, if your device has the voice installed.</p>
+        <div class="phrases" id="ph"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <h2>Fine print</h2>
+    <p>Planned in December 2026. Prices are estimates and schedules change, so confirm each one when you book. Entry rules were checked against the sources below; check them again a month before you fly.</p>
+    <ul class="src">
+      <li><a href="https://www.cicnews.com/2026/12/china-extends-visa-free-travel-for-canadians-through-december-2028-1283164.html">China visa-free for Canadians extended (CIC News)</a></li>
+      <li><a href="https://toronto.china-consulate.gov.cn/eng/zytzxx/202602/t20260217_11860939.htm">Chinese consulate notice on visa-free entry</a></li>
+      <li><a href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1596082">K-ETA waiver extended to the end of 2027</a></li>
+      <li><a href="https://www.aircanada.com/en-ca/flights-from-montreal-to-tokyo">Air Canada Montreal–Tokyo</a></li>
+      <li><a href="https://www.travelchinaguide.com/china-trains/high-speed/hongkong-guilin.htm">Guilin–Hong Kong high-speed trains</a></li>
+      <li><a href="https://www.travelchinaguide.com/chongqing-to-zhangjiajie-trains.htm">Zhangjiajie–Chongqing trains</a></li>
+      <li><a href="https://www.china-briefing.com/news/china-public-holiday-schedule-2027-official-calendar-working-days/">China 2027 public holidays</a></li>
+    </ul>
+    <details><summary>Photo and map credits</summary>
+      <p>Map data © OpenStreetMap contributors; tiles by OpenFreeMap and OpenMapTiles; terrain from Mapzen Terrain Tiles on AWS. Photos from Wikimedia Commons:</p>
+      <ul class="credits" id="credits"></ul>
+    </details>
+  </div>
+</footer>
+
+<div class="tour" id="tour" hidden>
+  <div class="tcard" id="tcard"></div>
+  <div class="tbar">
+    <div class="tprog" id="tprog"></div>
+    <div class="tbtns">
+      <button type="button" id="t-prev" aria-label="Previous">‹</button>
+      <button type="button" id="t-pause">Pause</button>
+      <button type="button" id="t-next" aria-label="Next">›</button>
+      <button type="button" id="t-close">Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="data/trip.js"></script>
+<script src="data/geo.js"></script>
+<script src="data/credits.js"></script>
+<script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
