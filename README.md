@@ -1,27 +1,34 @@
-# Asia 2027
+<p align="center"><img src="logo.svg" width="96" alt="Asia 2027 logo"></p>
 
-A private, static travel guide for a 46-day trip through Japan, Korea, mainland China, Hong Kong and Macau (25 May – 9 Jul 2027). No build step, no login, no API keys.
+<h1 align="center">Asia 2027</h1>
 
-## Open it
-- Run `python3 -m http.server` here and visit http://localhost:8000 (double-clicking `index.html` works too, minus offline mode).
-- The map, fonts, live forecasts and live exchange rates need internet. Everything else works offline once the site has been opened over http(s).
+<p align="center">A day-by-day travel guide for a 46-day trip through Japan, Korea, China and Hong Kong.</p>
 
-## Pages
-- **Overview** (`#/`): the route, every stop and day card, with a 3D map that follows you.
-- **Days** (`#/days`): the whole trip as a calendar. Hover for a preview; click for the day sheet.
-- **Day sheet** (`#/day/12`): built to be the only thing you need on the day. It has the plan in order with how to get between places, what each place is, hours, tickets, a "Show the driver" card in the local language, food orders, plan B, notes, a spending log and a calendar export. Scrolling flies the map from scene to scene. ← and → move between days.
-- **Budget** (`#/budget`), **Weather** (`#/weather`, live 7-day forecasts from Open-Meteo), **Book** (`#/book`), **Prep** (`#/prep`).
-- Press ⌘K or `/` anywhere to search days, places and food.
+<p align="center"><a href="https://rampex1.github.io/asia-trip-2027/"><b>Open the guide</b></a></p>
 
-## Put it on your phone
-Any static host works. With GitHub Pages: push this folder, then Settings → Pages → Deploy from branch → `main` / root. Open it on the phone, then use Share → Add to Home Screen. The service worker (`sw.js`) saves the app and every photo for offline use.
+![The overview page: the trip at a glance beside a map of the whole route](docs/screenshots/overview.jpg)
 
-## Edit the plan
-All content lives in `data/trip.js`:
-- `start` is the date of day 1. Every date in the guide comes from it.
-- `stops` sets the nights at each stop.
-- `days` holds the plan rows, each `[time, what, placeId, how to get there]`, plus `food`, `rain`, `bring` and `book`.
-- `places` holds names, local script, address, hours, tickets and tips.
-- `legs` holds flights and trains. A leg marked `inc` is already counted in its day's cost.
+## What it is
 
-`data/geo.js` holds verified coordinates that override `trip.js`. Day photos are `img/dN.jpg`, place photos are `img/p/<id>.jpg`, and credits are in `data/credits.js` (shown in the footer). Add a `?today=2027-06-05` query to preview the "today" view.
+A personal travel guide built as a small website. Before the trip, it is the place to get excited, see the route, check the budget and work through what to book and prepare. During the trip, it is the only thing you need open: today's plan, in order, down to which station exit to take.
+
+It runs in any browser on a laptop or a phone, can be added to a phone's home screen like an app, and keeps working offline once it has been opened.
+
+## Highlights
+
+- **The whole route on a map.** Eleven stops across four countries, with a 3D map that follows along as you scroll.
+- **Every day at a glance.** The full trip as a calendar, each day with its photo, theme and rough spend.
+- **A sheet for each day.** The plan in order, how to get between places, opening hours and tickets, what to order, a plan B for rain, a "show the driver" card in the local language, and a spending log.
+- **Budget studio.** Change flight class, hotel level or daily spend and watch the total move.
+- **Live weather and exchange rates**, plus a booking timeline and a prep checklist.
+- **Search anything** (days, places, food) with a keyboard shortcut.
+
+![The trip as a calendar, one card per day](docs/screenshots/every-day.jpg)
+
+![A day sheet: the plan for the day beside a map of its stops](docs/screenshots/day-sheet.jpg)
+
+Built as a plain static website: HTML, CSS and JavaScript, no sign-in and no build step. Photo and map credits are listed in the guide's footer.
+
+---
+
+**For developers:** running it, editing the plan and publishing it are covered in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
