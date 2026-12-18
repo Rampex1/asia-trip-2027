@@ -44,8 +44,7 @@ kbd{font:500 11px/1 var(--sans);padding:3px 6px;border-radius:6px;border:1px sol
 /* ---------- header ---------- */
 .top{position:sticky;top:0;z-index:40;height:var(--hd);display:flex;align-items:center;gap:18px;padding:0 max(20px,env(safe-area-inset-left));background:rgba(13,10,9,.82);backdrop-filter:saturate(1.4) blur(18px);-webkit-backdrop-filter:saturate(1.4) blur(18px);border-bottom:1px solid rgba(62,49,44,.6)}
 .brand{flex:none;display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
-.brand .mark{width:26px;height:26px;stroke:var(--red);stroke-width:2.6}
-.brand .mark circle{fill:var(--red);stroke:none}
+.brand .mark{width:26px;height:26px}
 .tabs{position:relative;display:flex;gap:2px;margin:0 auto 0 8px;padding:4px;border-radius:999px;background:rgba(28,22,20,.7);border:1px solid var(--line)}
 .tabs a{position:relative;z-index:1;display:flex;align-items:center;gap:7px;text-decoration:none;font-weight:700;font-size:14px;color:var(--mut);padding:8px 14px;border-radius:999px;transition:color .25s}
 .tabs a svg{width:17px;height:17px}

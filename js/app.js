@@ -269,13 +269,22 @@ function showDay(d) {
   dayPts = d.pl.filter(id => regionOf(id) !== 'ca').map(id => ({ id, c: ll(id) }));
   map.getSource('daypath').setData(dayPts.length > 1 ? { type: 'Feature', geometry: { type: 'LineString', coordinates: dayPts.map(p => p.c) } } : empty);
 }
+// The label on a pin that stands for several overlapping ones: the hotel ('H') first, then the stops' numbers as a run
+// (3–6), a count (3 +4) or a list (3·5).
+function pinLabel(labels) {
+  const ns = labels.filter(n => n !== 'H').map(Number).sort((x, y) => x - y), h = labels.includes('H') ? ['H'] : [];
+  if (!ns.length) return 'H';
+  const run = ns.at(-1) - ns[0] === ns.length - 1;
+  const tail = run && ns.length > 2 ? `${ns[0]}–${ns.at(-1)}` : ns.length > 3 ? `${ns[0]} +${ns.length - 1}` : ns.join('·');
+  return [...h, tail].join('·');
+}
 function groupPins() {
   const kept = [];
   dayMk.forEach(m => {
     const el = m.getElement(), pt = map.project(m.getLngLat()), b = el.querySelector('b');
     b.textContent = b.dataset.n ||= b.textContent; el.style.visibility = ''; el.dataset.grp = '';
     const lead = kept.find(k => Math.hypot(k.pt.x - pt.x, k.pt.y - pt.y) < 28);
-    if (lead) { el.style.visibility = 'hidden'; lead.ids.push(el.dataset.id); lead.ns.push(b.dataset.n); const lb = lead.el.querySelector('b'); const ns = lead.ns.map(Number).sort((x, y) => x - y), run = ns.at(-1) - ns[0] === ns.length - 1; lb.textContent = run && ns.length > 2 ? `${ns[0]}–${ns.at(-1)}` : ns.length > 3 ? `${ns[0]} +${ns.length - 1}` : ns.join('·'); lead.el.dataset.grp = lead.ids.join(','); }
+    if (lead) { el.style.visibility = 'hidden'; lead.ids.push(el.dataset.id); lead.ns.push(b.dataset.n); const lb = lead.el.querySelector('b'); lb.textContent = pinLabel(lead.ns); lead.el.dataset.grp = lead.ids.join(','); }
     else kept.push({ el, pt, ids: [el.dataset.id], ns: [b.dataset.n] });
   });
 }
